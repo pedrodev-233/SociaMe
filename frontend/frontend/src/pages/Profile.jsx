@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom';
 import { api } from '../api';
 import './Profile.css';
 
-const LEVELS = {
-  es: 'Estagiário',
-  jr: 'Junior',
-  pl: 'Pleno',
-  se: 'Senior',
+const SKILLS = {
+  tec: 'Desenvolvedor de Software',
+  music: 'Musico',
+  cine: 'Cinema',
+  adm: 'Administração',
+  '--': 'Outro',
 };
 
 const COUNTRIES = {
@@ -47,6 +48,8 @@ function Profile() {
     return <p>Carregando perfil...</p>;
   }
 
+  const realName = profile.name || profile.Name || profile.full_name || profile.owner;
+
   return (
     <div className="profile-page">
       <header className="profile-header">
@@ -60,13 +63,13 @@ function Profile() {
       <main className="profile-main">
         <section className="profile-card" aria-labelledby="profile-title">
           <div className="profile-avatar" aria-hidden="true">
-            {profile.owner ? String(profile.owner).charAt(0).toUpperCase() : 'N'}
+            {realName ? String(realName).charAt(0).toUpperCase() : 'N'}
           </div>
           <div className="profile-heading">
             <span className="profile-kicker">Perfil da pessoa</span>
-            <h1 id="profile-title">{profile.owner}</h1>
+            <h1 id="profile-title">{realName}</h1>
             <div className="profile-tags">
-              <span>{LEVELS[profile.level] || profile.level}</span>
+              <span>{SKILLS[profile.skill] || profile.skill}</span>
               <span>{COUNTRIES[profile.country] || profile.country}</span>
             </div>
           </div>

@@ -80,13 +80,13 @@ def EditProfile(request):
         profile = ProfileDeveloper.objects.create(
             owner=request.user,
             description='',
-            level='es',
+            skill='--',
             country='br',
         )
 
     if request.method == 'POST':
         profile.description = request.data.get('description', profile.description)
-        profile.level = request.data.get('level', profile.level)
+        profile.skill = request.data.get('skill', profile.skill)
         profile.country = request.data.get('country', profile.country)
         profile.save()
 
@@ -94,14 +94,14 @@ def EditProfile(request):
             'message': 'Perfil atualizado com sucesso!',
             'owner': request.user.username,
             'description': profile.description,
-            'level': profile.level,
+            'skill': profile.skill,
             'country': profile.country,
         })
 
     return Response({
         'owner': request.user.username,
         'description': profile.description,
-        'level': profile.level,
+        'skill': profile.skill,
         'country': profile.country,
     })
 
@@ -116,6 +116,6 @@ def Profile(request):
     return Response({
         'owner': request.user.username,
         'description': profile.description,
-        'level': profile.level,
+        'skill': profile.skill,
         'country': profile.country,
     })

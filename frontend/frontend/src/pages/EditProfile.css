@@ -1,10 +1,10 @@
 .edit-profile-page {
-  --blue: #2563eb;
-  --navy: #0f172a;
-  --gray: #64748b;
+  --blue: #8AB4F8;
+  --navy: #FFFFFF;
+  --gray: #A1A1AA;
   min-height: 100vh;
-  color: var(--navy);
-  background: #f8fafc;
+  color: #FFFFFF;
+  background: #0B0B0D;
   font-family: 'DM Sans', sans-serif;
 }
 
@@ -48,23 +48,25 @@
 
 .edit-profile-intro p {
   max-width: 430px;
-  color: var(--gray);
+  color: #CBD5E1;
   font-size: 17px;
   line-height: 1.65;
 }
 
 .edit-profile-card {
   padding: 38px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #3F3F46;
   border-radius: 14px;
-  background: white;
+  background: #27272A;
   box-shadow: 0 30px 70px rgba(15, 23, 42, .12);
+  color: #FFFFFF;
 }
 
 .edit-profile-card h2 {
   margin: 0 0 28px;
   font: 800 28px 'Manrope', sans-serif;
   letter-spacing: -.03em;
+  color: #FFFFFF;
 }
 
 .edit-profile-card form {
@@ -74,7 +76,7 @@
 
 .edit-profile-card label {
   margin: 18px 0 8px;
-  color: #334155;
+  color: #A1A1AA;
   font-size: 13px;
   font-weight: 700;
 }
@@ -88,11 +90,11 @@
 .edit-profile-card select {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border: 1px solid #3F3F46;
+  border-radius: 10px;
   outline: none;
-  color: var(--navy);
-  background: white;
+  color: #FFFFFF;
+  background: #27272A;
   font: 14px 'DM Sans', sans-serif;
 }
 
@@ -116,13 +118,13 @@
 }
 
 .edit-profile-card input[readonly] {
-  color: #64748b;
-  background: #f1f5f9;
+  color: #A1A1AA;
+  background: #27272A;
 }
 
 .edit-profile-card small {
   margin-top: 6px;
-  color: #94a3b8;
+  color: #A1A1AA;
   font-size: 11px;
   text-align: right;
 }
@@ -194,6 +196,40 @@
   .edit-profile-header {
     height: 70px;
     padding: 0 16px;
+  }
+
+  /* Refined edit-profile presentation */
+  .edit-profile-page {
+    background: #0B0B0D;
+  }
+  .edit-profile-header {
+    height: 84px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .edit-profile-main { padding-top: 72px; gap: 64px; }
+  .edit-profile-card {
+    border: 1px solid #3F3F46;
+    border-radius: 20px;
+    background: #27272A;
+    box-shadow: 0 34px 90px rgba(0,0,0,.34);
+  }
+  .edit-profile-card input,
+  .edit-profile-card textarea,
+  .edit-profile-card select {
+    border-radius: 10px;
+    color: #FFFFFF;
+    background: #27272A;
+    border-color: #3F3F46;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .edit-profile-card input:focus,
+  .edit-profile-card textarea:focus,
+  .edit-profile-card select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+  }
+  .edit-profile-actions button {
+    border-radius: 10px;
   }
 
   .edit-profile-main {

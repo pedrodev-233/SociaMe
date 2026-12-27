@@ -4,17 +4,19 @@ import { api } from '../api';
 import './EditProfile.css';
 
 const DEFAULT_PROFILE = {
+  name: '',
   owner: '',
   description: '',
-  level: 'es',
+  skill: 'tec',
   country: 'br',
 };
 
-const LEVELS = [
-  ['es', 'Estagiário'],
-  ['jr', 'Junior'],
-  ['pl', 'Pleno'],
-  ['se', 'Senior'],
+const SKILLS = [
+  ['tec', 'Desenvolvedor de Software'],
+  ['music', 'Musico'],
+  ['cine', 'Cinema'],
+  ['adm', 'Administração'],
+  ['--', 'Outro'],
 ];
 
 const COUNTRIES = [
@@ -38,7 +40,13 @@ function EditProfile() {
 
     api('/EditProfile/')
       .then((data) => {
-        if (active) setForm(data);
+        if (active) {
+          setForm({
+            ...DEFAULT_PROFILE,
+            ...data,
+            name: data.name || data.Name || '',
+          });
+        }
       })
       .catch((requestError) => {
         if (active) setError(requestError.message);
@@ -65,16 +73,18 @@ function EditProfile() {
       const data = await api('/EditProfile/', {
         method: 'POST',
         body: JSON.stringify({
+          name: form.name,
           description: form.description,
-          level: form.level,
+          skill: form.skill,
           country: form.country,
         }),
       });
 
       setForm((current) => ({
         ...current,
+        name: data.name || data.Name || current.name,
         description: data.description,
-        level: data.level,
+        skill: data.skill,
         country: data.country,
         owner: data.owner,
       }));
@@ -110,6 +120,18 @@ function EditProfile() {
             <label htmlFor="owner">Usuário (owner)</label>
             <input id="owner" name="owner" value={form.owner} readOnly />
 
+            <label htmlFor="name">Nome real (name)</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={form.name}
+              onChange={updateField}
+              maxLength={200}
+              autoComplete="name"
+              required
+            />
+
             <label htmlFor="description">Bio (description)</label>
             <textarea
               id="description"
@@ -122,9 +144,9 @@ function EditProfile() {
             />
             <small>{form.description.length}/500 caracteres</small>
 
-            <label htmlFor="level">Nível (level)</label>
-            <select id="level" name="level" value={form.level} onChange={updateField}>
-              {LEVELS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            <label htmlFor="skill">Área de interesse (skill)</label>
+            <select id="skill" name="skill" value={form.skill} onChange={updateField}>
+              {SKILLS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
 
             <label htmlFor="country">País (country)</label>

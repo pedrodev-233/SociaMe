@@ -6,6 +6,7 @@ import './Register.css';
 function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
+    name: '',
     username: '',
     email: '',
     password: '',
@@ -34,7 +35,7 @@ function Register() {
       });
 
       setStatus('Conta criada com sucesso!');
-      setForm({ username: '', email: '', password: '' });
+      setForm({ name: '', username: '', email: '', password: '' });
       navigate('/login');
     } catch (requestError) {
       setError(requestError.message);
@@ -72,6 +73,18 @@ function Register() {
           <p className="form-subtitle">Preencha seus dados para entrar na SociaMe.</p>
 
           <form onSubmit={submit}>
+            <label htmlFor="name">Nome real</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={form.name}
+              onChange={updateField}
+              placeholder="Seu nome"
+              autoComplete="name"
+              required
+            />
+
             <label htmlFor="username">Nome de usuário</label>
             <input
               id="username"
