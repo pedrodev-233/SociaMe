@@ -1,5 +1,5 @@
 """
-ASGI config for netdevz project.
+ASGI config for SociaMe project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 

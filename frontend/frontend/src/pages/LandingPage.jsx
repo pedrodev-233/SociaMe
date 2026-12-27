@@ -2,39 +2,39 @@ import './LandingPage.css';
 
 const features = [
   {
-    icon: '</>',
-    title: 'Aprenda na prática',
-    text: 'Trilhas guiadas, desafios reais e projetos que ajudam você a evoluir de verdade.',
+    icon: '♡',
+    title: 'Conexões com segurança',
+    text: 'Conheça pessoas em um ambiente pensado para proteger sua privacidade e incentivar interações respeitosas.',
   },
   {
-    icon: '{}',
-    title: 'Conecte-se',
-    text: 'Encontre desenvolvedores, troque experiências e construa sua rede profissional.',
+    icon: '◎',
+    title: 'Encontre pessoas',
+    text: 'Descubra pessoas com interesses, experiências e objetivos compatíveis com os seus.',
   },
   {
-    icon: '↗',
-    title: 'Mostre seu trabalho',
-    text: 'Organize seus projetos em um portfólio que destaque suas habilidades.',
+    icon: '⌂',
+    title: 'Participe de comunidades',
+    text: 'Entre em grupos, compartilhe experiências e faça parte de conversas que importam para você.',
   },
 ];
 
-const tracks = [
-  { name: 'Frontend', detail: 'React, interfaces e UX', code: '01' },
-  { name: 'Backend', detail: 'APIs, dados e arquitetura', code: '02' },
-  { name: 'DevOps', detail: 'Cloud, CI/CD e infraestrutura', code: '03' },
+const communities = [
+  { name: 'Comunidade local', detail: 'Conheça pessoas da sua cidade e região', code: '01' },
+  { name: 'Interesses em comum', detail: 'Converse sobre música, esporte, cultura e hobbies', code: '02' },
+  { name: 'Novos amigos', detail: 'Encontre contatos e amplie seu círculo social', code: '03' },
 ];
 
 function LandingPage() {
   return (
     <div className="landing">
       <header className="navbar">
-        <a className="brand" href="#top" aria-label="NetDevz início">
+        <a className="brand" href="#top" aria-label="SociaMe início">
           <span className="brand-mark">&lt;/&gt;</span>
-          <span>NetDevz</span>
+          <span>SociaMe</span>
         </a>
         <nav aria-label="Navegação principal">
           <a href="#recursos">Recursos</a>
-          <a href="#trilhas">Trilhas</a>
+          <a href="#comunidades">Comunidades</a>
           <a href="#comunidade">Comunidade</a>
           <a href="/login">Entrar</a>
         </nav>
@@ -45,44 +45,63 @@ function LandingPage() {
         <section className="hero">
           <div className="hero-glow" />
           <div className="hero-copy">
-            <div className="eyebrow"><span /> Plataforma para quem constrói o futuro</div>
-            <h1>Seu próximo nível em tecnologia começa aqui.</h1>
+            <div className="eyebrow"><span /> Conecte-se com confiança</div>
+            <h1>Conheça pessoas, encontre sua comunidade.</h1>
             <p>
-              Aprenda, pratique e evolua com uma plataforma feita para desenvolvedores
-              e estudantes que querem transformar conhecimento em oportunidade.
+              Uma rede social segura para criar novas amizades, participar de comunidades
+              e construir conexões verdadeiras com pessoas que compartilham seus interesses.
             </p>
             <div className="hero-actions" id="começar">
-              <a className="button primary" href="#trilhas">Explorar trilhas <span>→</span></a>
-              <a className="button secondary" href="#comunidade">Conhecer comunidade</a>
+              <a className="button primary" href="#comunidades">Explorar comunidades <span>→</span></a>
+              <a className="button secondary" href="#comunidade">Conhecer a SociaMe</a>
             </div>
             <div className="social-proof">
               <div className="avatars"><b>A</b><b>M</b><b>J</b></div>
-              <p><strong>+500</strong> devs e estudantes crescendo juntos</p>
+              <p><strong>+500</strong> pessoas criando conexões</p>
             </div>
           </div>
 
-          <div className="hero-visual" aria-label="Painel de progresso da NetDevz">
-            <div className="code-window">
-              <div className="window-bar">
-                <div><i /><i /><i /></div>
-                <span>projeto-netdevz.js</span>
+          <div className="hero-visual" aria-label="Prévia da rede social SociaMe">
+            <div className="social-preview">
+              <div className="social-preview-head">
+                <div>
+                  <span className="online-dot" />
+                  <strong>Pessoas perto de você</strong>
+                </div>
+                <span>Ver tudo</span>
               </div>
-              <div className="code-lines">
-                <div><em>1</em><code><b>const</b> desenvolvedor = {'{'}</code></div>
-                <div><em>2</em><code>&nbsp;&nbsp;habilidades: <q>'em evolução'</q>,</code></div>
-                <div><em>3</em><code>&nbsp;&nbsp;objetivo: <q>'ser extraordinário'</q></code></div>
-                <div><em>4</em><code>{'}'};</code></div>
-                <div><em>5</em><code>&nbsp;</code></div>
-                <div><em>6</em><code>desenvolvedor.<b className="function">evoluir</b>();</code></div>
+              <div className="people-row">
+                <article className="person-card">
+                  <div className="person-avatar">AM</div>
+                  <strong>Amanda</strong>
+                  <span>3 interesses em comum</span>
+                </article>
+                <article className="person-card">
+                  <div className="person-avatar">LM</div>
+                  <strong>Lucas</strong>
+                  <span>2 amigos em comum</span>
+                </article>
+                <article className="person-card">
+                  <div className="person-avatar">JS</div>
+                  <strong>Juliana</strong>
+                  <span>Mesma comunidade</span>
+                </article>
+              </div>
+              <div className="community-highlight">
+                <div className="community-icon">⌂</div>
+                <div>
+                  <strong>Encontros locais</strong>
+                  <p>12 novas pessoas participaram da comunidade hoje.</p>
+                </div>
+                <button type="button">Participar</button>
               </div>
             </div>
-            <div className="progress-card">
-              <div className="progress-head">
-                <span>Seu progresso</span>
-                <strong>72%</strong>
+            <div className="activity-card">
+              <span className="activity-icon">♥</span>
+              <div>
+                <strong>Nova conexão</strong>
+                <p>Você e Marina têm música em comum.</p>
               </div>
-              <div className="progress-track"><span /></div>
-              <div className="progress-meta"><span>Frontend</span><span>18/25 módulos</span></div>
             </div>
           </div>
         </section>
@@ -91,9 +110,9 @@ function LandingPage() {
           <div className="section-heading">
             <div>
               <span className="kicker">Tudo em um só lugar</span>
-              <h2>Construa sua jornada tech</h2>
+              <h2>Conecte-se do seu jeito</h2>
             </div>
-            <p>Ferramentas e conteúdo pensados para você sair do tutorial e começar a criar.</p>
+            <p>Recursos para conhecer pessoas, conversar com confiança e participar de comunidades.</p>
           </div>
           <div className="feature-grid">
             {features.map((feature) => (
@@ -101,24 +120,24 @@ function LandingPage() {
                 <div className="feature-icon">{feature.icon}</div>
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
-                <a href="#trilhas">Saiba mais <span>→</span></a>
+                <a href="#comunidades">Saiba mais <span>→</span></a>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="tracks" id="trilhas">
+        <section className="tracks" id="comunidades">
           <div className="tracks-copy">
-            <span className="kicker">Escolha seu caminho</span>
-            <h2>Trilhas para transformar intenção em habilidade.</h2>
-            <p>Conteúdo organizado por níveis, com desafios práticos e feedback para acelerar sua evolução.</p>
-            <a className="text-link" href="#começar">Ver todas as trilhas →</a>
+            <span className="kicker">Encontre seu grupo</span>
+            <h2>Comunidades para pessoas com interesses em comum.</h2>
+            <p>Explore grupos, participe de conversas e conheça pessoas em ambientes que combinam com você.</p>
+            <a className="text-link" href="#começar">Ver todas as comunidades →</a>
           </div>
           <div className="track-list">
-            {tracks.map((track) => (
-              <article key={track.name}>
-                <span className="track-code">{track.code}</span>
-                <div><h3>{track.name}</h3><p>{track.detail}</p></div>
+            {communities.map((community) => (
+              <article key={community.name}>
+                <span className="track-code">{community.code}</span>
+                <div><h3>{community.name}</h3><p>{community.detail}</p></div>
                 <span className="track-arrow">↗</span>
               </article>
             ))}
@@ -127,16 +146,16 @@ function LandingPage() {
 
         <section className="community" id="comunidade">
           <div>
-            <span className="kicker">Juntos chegamos mais longe</span>
-            <h2>Pronto para construir o que vem depois?</h2>
+            <span className="kicker">Juntos fazemos novas amizades</span>
+            <h2>Pronto para conhecer pessoas novas?</h2>
           </div>
           <a className="button light" href="/register">Criar conta gratuita <span>→</span></a>
         </section>
       </main>
 
       <footer>
-        <a className="brand" href="#top"><span className="brand-mark">&lt;/&gt;</span><span>NetDevz</span></a>
-        <p>© 2026 NetDevz. Código, comunidade e carreira.</p>
+        <a className="brand" href="#top"><span className="brand-mark">&lt;/&gt;</span><span>SociaMe</span></a>
+        <p>© 2026 SociaMe. Conexões, comunidades e novas amizades.</p>
       </footer>
     </div>
   );

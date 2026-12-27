@@ -1,5 +1,5 @@
 """
-WSGI config for netdevz project.
+WSGI config for SociaMe project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 

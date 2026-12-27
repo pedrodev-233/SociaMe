@@ -1,2 +1,2 @@
-# NetDevz Connect, Build e Grow
-- A NetDevz é uma plataforma voltada para desenvolvedores, estudantes de programação e profissionais de tecnologia. O objetivo é conectar programadores, facilitar o networking, compartilhar conhecimentos e permitir que desenvolvedores encontrem pessoas para construir projetos juntos.
+# SociaMe
+- A SociaMe é uma rede social voltada à conexão segura entre pessoas. O objetivo é facilitar o encontro de novos contatos, incentivar conversas e permitir que pessoas participem de comunidades com interesses em comum.

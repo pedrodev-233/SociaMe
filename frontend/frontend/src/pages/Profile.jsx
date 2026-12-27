@@ -52,7 +52,7 @@ function Profile() {
       <header className="profile-header">
         <Link className="profile-brand" to="/">
           <span className="brand-mark">&lt;/&gt;</span>
-          <span>NetDevz</span>
+          <span>SociaMe</span>
         </Link>
         <Link className="profile-back" to="/">← Voltar ao início</Link>
       </header>
@@ -63,7 +63,7 @@ function Profile() {
             {profile.owner ? String(profile.owner).charAt(0).toUpperCase() : 'N'}
           </div>
           <div className="profile-heading">
-            <span className="profile-kicker">Perfil do desenvolvedor</span>
+            <span className="profile-kicker">Perfil da pessoa</span>
             <h1 id="profile-title">{profile.owner}</h1>
             <div className="profile-tags">
               <span>{LEVELS[profile.level] || profile.level}</span>

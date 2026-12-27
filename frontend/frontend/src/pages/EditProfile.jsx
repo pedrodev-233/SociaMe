@@ -91,7 +91,7 @@ function EditProfile() {
       <header className="edit-profile-header">
         <Link className="edit-profile-brand" to="/">
           <span className="brand-mark">&lt;/&gt;</span>
-          <span>NetDevz</span>
+          <span>SociaMe</span>
         </Link>
         <Link className="edit-profile-back" to="/profile">← Voltar ao perfil</Link>
       </header>
@@ -100,7 +100,7 @@ function EditProfile() {
         <section className="edit-profile-intro">
           <span className="edit-profile-kicker">Configurações do perfil</span>
           <h1>Edite sua bio.</h1>
-          <p>Atualize as informações públicas do seu perfil de desenvolvedor.</p>
+          <p>Atualize as informações públicas do seu perfil na comunidade.</p>
         </section>
 
         <section className="edit-profile-card" aria-labelledby="edit-profile-title">

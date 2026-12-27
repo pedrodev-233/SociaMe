@@ -46,7 +46,7 @@ function Login() {
       <header className="login-header">
         <a className="brand" href="/">
           <span className="brand-mark">&lt;/&gt;</span>
-          <span>NetDevz</span>
+          <span>SociaMe</span>
         </a>
         <a className="back-link" href="/">← Voltar ao início</a>
       </header>
@@ -55,8 +55,8 @@ function Login() {
         <section className="login-intro">
           <div className="login-glow" />
           <span className="kicker">Área de membros</span>
-          <h1>Continue evoluindo.</h1>
-          <p>Entre na NetDevz para acompanhar suas trilhas, projetos e conexões com a comunidade.</p>
+          <h1>Conexões que fazem sentido.</h1>
+          <p>Entre na SociaMe para conhecer pessoas, participar de comunidades e fortalecer suas conexões.</p>
         </section>
 
         <section className="login-card" aria-labelledby="login-title">

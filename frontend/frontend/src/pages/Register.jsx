@@ -48,7 +48,7 @@ function Register() {
       <header className="register-header">
         <a className="brand" href="/">
           <span className="brand-mark">&lt;/&gt;</span>
-          <span>NetDevz</span>
+          <span>SociaMe</span>
         </a>
         <a className="back-link" href="/">← Voltar ao início</a>
       </header>
@@ -57,19 +57,19 @@ function Register() {
         <section className="register-intro">
           <div className="register-glow" />
           <span className="kicker">Comece sua jornada</span>
-          <h1>Construa seu futuro na tecnologia.</h1>
-          <p>Crie sua conta e tenha acesso a trilhas, projetos e uma comunidade feita para ajudar você a evoluir.</p>
+          <h1>Conheça pessoas e encontre sua comunidade.</h1>
+          <p>Crie sua conta para fazer novas conexões com mais segurança e participar de grupos com interesses em comum.</p>
           <div className="register-benefits">
-            <span><b>01</b> Trilhas práticas</span>
-            <span><b>02</b> Projetos reais</span>
-            <span><b>03</b> Comunidade ativa</span>
+            <span><b>01</b> Conexões seguras</span>
+            <span><b>02</b> Novas amizades</span>
+            <span><b>03</b> Comunidades ativas</span>
           </div>
         </section>
 
         <section className="register-card" aria-labelledby="register-title">
           <span className="form-kicker">Cadastro gratuito</span>
           <h2 id="register-title">Criar conta</h2>
-          <p className="form-subtitle">Preencha seus dados para entrar na NetDevz.</p>
+          <p className="form-subtitle">Preencha seus dados para entrar na SociaMe.</p>
 
           <form onSubmit={submit}>
             <label htmlFor="username">Nome de usuário</label>
