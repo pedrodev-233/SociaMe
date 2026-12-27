@@ -11,6 +11,14 @@ const SKILLS = {
   '--': 'Outro',
 };
 
+const SKILL_NUMERIC_VALUES = {
+  1: 'Desenvolvedor de Software',
+  2: 'Musico',
+  3: 'Cinema',
+  4: 'Administração',
+  5: 'Outro',
+};
+
 const COUNTRIES = {
   br: 'Brasil',
   pt: 'Portugal',
@@ -49,6 +57,8 @@ function Profile() {
   }
 
   const realName = profile.name || profile.Name || profile.full_name || profile.owner;
+  const skillValue = String(profile.skill ?? '');
+  const skillLabel = SKILLS[skillValue] || SKILL_NUMERIC_VALUES[skillValue] || skillValue || 'Habilidade não informada';
 
   return (
     <div className="profile-page">
@@ -69,7 +79,7 @@ function Profile() {
             <span className="profile-kicker">Perfil da pessoa</span>
             <h1 id="profile-title">{realName}</h1>
             <div className="profile-tags">
-              <span>{SKILLS[profile.skill] || profile.skill}</span>
+              <span>{skillLabel}</span>
               <span>{COUNTRIES[profile.country] || profile.country}</span>
             </div>
           </div>
