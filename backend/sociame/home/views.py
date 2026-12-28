@@ -4,7 +4,8 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.contrib.auth.models import User
-from .models import ProfileDeveloper, Post, PostPhoto
+from .models import ProfileDeveloper, Post, PostPhoto, PostLike, PostComment
+from django.shortcuts import get_object_or_404
 from django.contrib.auth import authenticate, login
 from django.views.decorators.csrf import csrf_exempt
 
@@ -38,7 +39,7 @@ def register_view(request):
     ProfileDeveloper.objects.create(
         owner=user,
         description='',
-        level='es',
+        skill='--',
         country='br',
     )
 
@@ -137,20 +138,66 @@ def Posts(request):
             PostPhoto.objects.create(post=post, image=photo)
 
         post.photos.all()
-        return Response({
-            'id': post.id,
-            'content': post.content,
-            'created_at': post.created_at,
-            'photos': [photo.image.url for photo in post.photos.all()],
-        }, status=201)
+        return Response(post_response(post, request.user), status=201)
 
-    posts = Post.objects.filter(owner=request.user).prefetch_related('photos')
+    posts = Post.objects.filter(owner=request.user).prefetch_related('photos', 'likes', 'comments')
     return Response([
-        {
-            'id': post.id,
-            'content': post.content,
-            'created_at': post.created_at,
-            'photos': [photo.image.url for photo in post.photos.all()],
-        }
-        for post in posts
+        post_response(post, request.user) for post in posts
     ])
+
+
+def post_response(post, user):
+    return {
+        'id': post.id,
+        'owner': post.owner.username,
+        'content': post.content,
+        'created_at': post.created_at,
+        'photos': [photo.image.url for photo in post.photos.all()],
+        'likes_count': post.likes.count(),
+        'liked_by_me': post.likes.filter(owner=user).exists(),
+        'comments': [
+            {
+                'id': comment.id,
+                'content': comment.content,
+                'owner': comment.owner.username,
+                'created_at': comment.created_at,
+            }
+            for comment in post.comments.select_related('owner')
+        ],
+    }
+
+
+@csrf_exempt
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def TogglePostLike(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+    like = PostLike.objects.filter(post=post, owner=request.user).first()
+    if like:
+        like.delete()
+    else:
+        PostLike.objects.create(post=post, owner=request.user)
+
+    return Response({
+        'likes_count': post.likes.count(),
+        'liked_by_me': post.likes.filter(owner=request.user).exists(),
+    })
+
+
+@csrf_exempt
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def AddPostComment(request, post_id):
+    post = get_object_or_404(Post, id=post_id)
+    content = str(request.data.get('content', '')).strip()
+    if not content:
+        return Response({'error': 'Escreva um comentário.'}, status=400)
+
+    comment = PostComment.objects.create(post=post, owner=request.user, content=content)
+    return Response({
+        'id': comment.id,
+        'content': comment.content,
+        'owner': comment.owner.username,
+        'created_at': comment.created_at,
+        'comments_count': post.comments.count(),
+    }, status=201)
