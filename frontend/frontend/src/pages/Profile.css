@@ -151,6 +151,139 @@
   margin-left: 6px;
 }
 
+.photos-area {
+  max-width: 760px;
+  margin: 32px auto 0;
+}
+
+.photos-heading,
+.post-composer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.photos-heading h2 {
+  margin: 6px 0 0;
+  font: 800 28px 'Manrope', sans-serif;
+}
+
+.private-label {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.post-composer {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #3f3f46;
+  border-radius: 14px;
+  background: #27272a;
+}
+
+.post-composer textarea {
+  width: 100%;
+  min-height: 92px;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  background: transparent;
+  font: 15px/1.5 'DM Sans', sans-serif;
+}
+
+.post-composer textarea::placeholder {
+  color: #71717a;
+}
+
+.photo-upload {
+  color: #93c5fd;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.photo-upload input {
+  display: none;
+}
+
+.selected-files {
+  flex: 1;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.post-composer-actions button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 16px;
+  color: #fff;
+  background: #2563eb;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.post-composer-actions button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.post-error {
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.posts-grid {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.post-card {
+  overflow: hidden;
+  border: 1px solid #3f3f46;
+  border-radius: 14px;
+  background: #27272a;
+}
+
+.post-content {
+  margin: 0;
+  padding: 18px;
+  color: #e4e4e7;
+  white-space: pre-wrap;
+}
+
+.post-card time {
+  display: block;
+  padding: 12px 18px;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.post-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  background: #18181b;
+}
+
+.post-photos-1 {
+  grid-template-columns: 1fr;
+}
+
+.post-photos img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+.posts-empty {
+  color: #a1a1aa;
+  text-align: center;
+}
+
 @media (max-width: 600px) {
   .profile-header {
     height: 70px;
@@ -207,5 +340,24 @@
 
   .profile-bio-heading {
     align-items: flex-start;
+  }
+
+  .photos-heading {
+    align-items: flex-start;
+  }
+
+  .private-label {
+    max-width: 120px;
+    text-align: right;
+  }
+
+  .post-composer-actions {
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .selected-files {
+    order: 3;
+    flex-basis: 100%;
   }
 }

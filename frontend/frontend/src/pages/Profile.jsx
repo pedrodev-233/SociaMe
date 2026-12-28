@@ -31,13 +31,21 @@ const COUNTRIES = {
 function Profile() {
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState('');
+  const [posts, setPosts] = useState([]);
+  const [postContent, setPostContent] = useState('');
+  const [postPhotos, setPostPhotos] = useState([]);
+  const [postError, setPostError] = useState('');
+  const [isPublishing, setIsPublishing] = useState(false);
 
   useEffect(() => {
     let active = true;
 
-    api('/Profile/')
-      .then((data) => {
-        if (active) setProfile(data);
+    Promise.all([api('/Profile/'), api('/Posts/')])
+      .then(([profileData, postsData]) => {
+        if (active) {
+          setProfile(profileData);
+          setPosts(postsData);
+        }
       })
       .catch((requestError) => {
         if (active) setError(requestError.message);
@@ -47,6 +55,28 @@ function Profile() {
       active = false;
     };
   }, []);
+
+  async function publishPost(event) {
+    event.preventDefault();
+    setPostError('');
+    setIsPublishing(true);
+
+    const formData = new FormData();
+    formData.append('content', postContent);
+    postPhotos.forEach((photo) => formData.append('photos', photo));
+
+    try {
+      const post = await api('/Posts/', { method: 'POST', body: formData });
+      setPosts((currentPosts) => [post, ...currentPosts]);
+      setPostContent('');
+      setPostPhotos([]);
+      event.target.elements.photos?.value && (event.target.elements.photos.value = '');
+    } catch (requestError) {
+      setPostError(requestError.message);
+    } finally {
+      setIsPublishing(false);
+    }
+  }
 
   if (error) {
     return <p role="alert">{error}</p>;
@@ -90,6 +120,63 @@ function Profile() {
               <Link className="edit-profile-link" to="/profile/edit">Editar bio <span>→</span></Link>
             </div>
             <p>{profile.description || 'Nenhuma bio cadastrada.'}</p>
+          </div>
+        </section>
+
+        <section className="photos-area" aria-labelledby="photos-title">
+          <div className="photos-heading">
+            <div>
+              <span className="profile-kicker">Minha área</span>
+              <h2 id="photos-title">Fotos e posts</h2>
+            </div>
+            <span className="private-label">Visível somente para você</span>
+          </div>
+
+          <form className="post-composer" onSubmit={publishPost}>
+            <textarea
+              value={postContent}
+              onChange={(event) => setPostContent(event.target.value)}
+              placeholder="Escreva um novo post..."
+              maxLength={2000}
+            />
+            <div className="post-composer-actions">
+              <label className="photo-upload">
+                Adicionar fotos
+                <input
+                  name="photos"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(event) => setPostPhotos(Array.from(event.target.files || []).slice(0, 10))}
+                />
+              </label>
+              <span className="selected-files">
+                {postPhotos.length ? `${postPhotos.length} arquivo(s) selecionado(s)` : ''}
+              </span>
+              <button type="submit" disabled={isPublishing}>
+                {isPublishing ? 'Publicando...' : 'Publicar'}
+              </button>
+            </div>
+            {postError && <p className="post-error" role="alert">{postError}</p>}
+          </form>
+
+          <div className="posts-grid">
+            {posts.map((post) => (
+              <article className="post-card" key={post.id}>
+                {post.content && <p className="post-content">{post.content}</p>}
+                {post.photos?.length > 0 && (
+                  <div className={`post-photos post-photos-${Math.min(post.photos.length, 3)}`}>
+                    {post.photos.map((photo) => (
+                      <img src={photo} alt="Foto publicada" key={photo} />
+                    ))}
+                  </div>
+                )}
+                <time>{new Date(post.created_at).toLocaleString('pt-BR')}</time>
+              </article>
+            ))}
+            {!posts.length && (
+              <p className="posts-empty">Você ainda não criou posts.</p>
+            )}
           </div>
         </section>
       </main>
