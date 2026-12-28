@@ -4,7 +4,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.contrib.auth.models import User
-from .models import ProfileDeveloper
+from .models import ProfileDeveloper, Post, PostPhoto
 from django.contrib.auth import authenticate, login
 from django.views.decorators.csrf import csrf_exempt
 
@@ -119,3 +119,38 @@ def Profile(request):
         'skill': profile.skill,
         'country': profile.country,
     })
+
+
+@csrf_exempt
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+def Posts(request):
+    if request.method == 'POST':
+        content = request.data.get('content', '').strip()
+        photos = request.FILES.getlist('photos')
+
+        if not content and not photos:
+            return Response({'error': 'Escreva algo ou selecione uma foto.'}, status=400)
+
+        post = Post.objects.create(owner=request.user, content=content)
+        for photo in photos[:10]:
+            PostPhoto.objects.create(post=post, image=photo)
+
+        post.photos.all()
+        return Response({
+            'id': post.id,
+            'content': post.content,
+            'created_at': post.created_at,
+            'photos': [photo.image.url for photo in post.photos.all()],
+        }, status=201)
+
+    posts = Post.objects.filter(owner=request.user).prefetch_related('photos')
+    return Response([
+        {
+            'id': post.id,
+            'content': post.content,
+            'created_at': post.created_at,
+            'photos': [photo.image.url for photo in post.photos.all()],
+        }
+        for post in posts
+    ])

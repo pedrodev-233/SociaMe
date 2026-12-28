@@ -17,3 +17,24 @@ class ProfileDeveloper(models.Model):
 
     class meta:
         ordering = ('description')
+
+
+
+class Post(models.Model):
+    owner = models.ForeignKey(User, related_name='posts', on_delete=models.CASCADE)
+    content = models.TextField(max_length=2000, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"Post de {self.owner.username}"
+
+
+class PostPhoto(models.Model):
+    post = models.ForeignKey(Post, related_name='photos', on_delete=models.CASCADE)
+    image = models.ImageField(upload_to='posts/%Y/%m/')
+
+    def __str__(self):
+        return f"Foto do post {self.post_id}"
