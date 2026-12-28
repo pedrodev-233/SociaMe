@@ -36,6 +36,7 @@ function Profile() {
   const [postPhotos, setPostPhotos] = useState([]);
   const [postError, setPostError] = useState('');
   const [isPublishing, setIsPublishing] = useState(false);
+  const [commentDrafts, setCommentDrafts] = useState({});
 
   useEffect(() => {
     let active = true;
@@ -75,6 +76,43 @@ function Profile() {
       setPostError(requestError.message);
     } finally {
       setIsPublishing(false);
+    }
+  }
+
+  async function toggleLike(postId) {
+    try {
+      const result = await api(`/Posts/${postId}/like/`, {
+        method: 'POST',
+        body: JSON.stringify({}),
+      });
+      setPosts((currentPosts) => currentPosts.map((post) =>
+        post.id === postId
+          ? { ...post, likes_count: result.likes_count, liked_by_me: result.liked_by_me }
+          : post
+      ));
+    } catch (requestError) {
+      setPostError(requestError.message);
+    }
+  }
+
+  async function addComment(event, postId) {
+    event.preventDefault();
+    const content = (commentDrafts[postId] || '').trim();
+    if (!content) return;
+
+    try {
+      const comment = await api(`/Posts/${postId}/comments/`, {
+        method: 'POST',
+        body: JSON.stringify({ content }),
+      });
+      setPosts((currentPosts) => currentPosts.map((post) =>
+        post.id === postId
+          ? { ...post, comments: [...(post.comments || []), comment] }
+          : post
+      ));
+      setCommentDrafts((drafts) => ({ ...drafts, [postId]: '' }));
+    } catch (requestError) {
+      setPostError(requestError.message);
     }
   }
 
@@ -172,6 +210,35 @@ function Profile() {
                   </div>
                 )}
                 <time>{new Date(post.created_at).toLocaleString('pt-BR')}</time>
+                <div className="post-actions">
+                  <button
+                    type="button"
+                    className={post.liked_by_me ? 'post-action liked' : 'post-action'}
+                    onClick={() => toggleLike(post.id)}
+                  >
+                    {post.liked_by_me ? 'Curtido' : 'Curtir'} · {post.likes_count || 0}
+                  </button>
+                  <span>{post.comments?.length || 0} comentário(s)</span>
+                </div>
+                <div className="post-comments">
+                  {post.comments?.map((comment) => (
+                    <p key={comment.id}>
+                      <strong>{comment.owner}</strong> {comment.content}
+                    </p>
+                  ))}
+                </div>
+                <form className="comment-form" onSubmit={(event) => addComment(event, post.id)}>
+                  <input
+                    value={commentDrafts[post.id] || ''}
+                    onChange={(event) => setCommentDrafts((drafts) => ({
+                      ...drafts,
+                      [post.id]: event.target.value,
+                    }))}
+                    placeholder="Escreva um comentário..."
+                    maxLength={1000}
+                  />
+                  <button type="submit">Enviar</button>
+                </form>
               </article>
             ))}
             {!posts.length && (

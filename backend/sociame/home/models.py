@@ -20,7 +20,7 @@ class ProfileDeveloper(models.Model):
 
 
 
-class Post(models.Model):
+class Post(models.Model):   # Caracteristicas do Post
     owner = models.ForeignKey(User, related_name='posts', on_delete=models.CASCADE)
     content = models.TextField(max_length=2000, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -32,7 +32,31 @@ class Post(models.Model):
         return f"Post de {self.owner.username}"
 
 
-class PostPhoto(models.Model):
+
+
+# àrea de Posts
+class PostLike(models.Model): # Armazena os Likes dos Posts
+    post = models.ForeignKey(Post, related_name='likes', on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, related_name='post_likes', on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['post', 'owner'], name='unique_post_like_owner')
+        ]
+
+
+class PostComment(models.Model): # Armazena os comentários dos Posts
+    post = models.ForeignKey(Post, related_name='comments', on_delete=models.CASCADE)
+    owner = models.ForeignKey(User, related_name='post_comments', on_delete=models.CASCADE)
+    content = models.TextField(max_length=1000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['created_at']
+
+
+class PostPhoto(models.Model):  # Armazena as imagens dos Posts
     post = models.ForeignKey(Post, related_name='photos', on_delete=models.CASCADE)
     image = models.ImageField(upload_to='posts/%Y/%m/')
 
