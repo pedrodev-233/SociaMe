@@ -135,7 +135,10 @@ function Profile() {
           <span className="brand-mark">&lt;/&gt;</span>
           <span>SociaMe</span>
         </Link>
-        <Link className="profile-back" to="/">← Voltar ao início</Link>
+        <nav className="profile-nav" aria-label="Navegação do perfil">
+          <Link className="profile-feed-link" to="/feed">Feed Geral</Link>
+          <Link className="profile-back" to="/">← Voltar ao início</Link>
+        </nav>
       </header>
 
       <main className="profile-main">

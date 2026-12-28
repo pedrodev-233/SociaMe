@@ -54,6 +54,19 @@
   text-decoration: none;
 }
 
+.profile-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-feed-link {
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 .profile-main {
   max-width: 1180px;
   margin: 0 auto;
@@ -352,8 +365,17 @@
 
 @media (max-width: 600px) {
   .profile-header {
-    height: 70px;
+    height: auto;
+    min-height: 70px;
     padding: 0 16px;
+  }
+
+  .profile-nav {
+    gap: 10px;
+  }
+
+  .profile-back {
+    display: none;
   }
 
   /* Refined profile presentation */

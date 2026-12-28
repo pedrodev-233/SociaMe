@@ -39,7 +39,7 @@ def register_view(request):
     ProfileDeveloper.objects.create(
         owner=user,
         description='',
-        level='es',
+        skill='--',
         country='br',
     )
 
@@ -149,6 +149,7 @@ def Posts(request):
 def post_response(post, user):
     return {
         'id': post.id,
+        'owner': post.owner.username,
         'content': post.content,
         'created_at': post.created_at,
         'photos': [photo.image.url for photo in post.photos.all()],
@@ -170,7 +171,7 @@ def post_response(post, user):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def TogglePostLike(request, post_id):
-    post = get_object_or_404(Post, id=post_id, owner=request.user)
+    post = get_object_or_404(Post, id=post_id)
     like = PostLike.objects.filter(post=post, owner=request.user).first()
     if like:
         like.delete()
@@ -187,7 +188,7 @@ def TogglePostLike(request, post_id):
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def AddPostComment(request, post_id):
-    post = get_object_or_404(Post, id=post_id, owner=request.user)
+    post = get_object_or_404(Post, id=post_id)
     content = str(request.data.get('content', '')).strip()
     if not content:
         return Response({'error': 'Escreva um comentário.'}, status=400)
