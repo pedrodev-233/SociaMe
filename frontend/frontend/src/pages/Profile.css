@@ -127,6 +127,29 @@
   font-weight: 700;
 }
 
+.profile-page .follow-button {
+  margin-top: 14px;
+  border: 1px solid #93c5fd;
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #93c5fd;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.profile-page .follow-button.following {
+  border-color: #52525b;
+  color: #d4d4d8;
+}
+
+.profile-page .user-link {
+  color: #93c5fd;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 .profile-bio {
   grid-column: 1 / -1;
   padding-top: 28px;

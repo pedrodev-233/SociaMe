@@ -4,7 +4,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from django.contrib.auth.models import User
-from .models import ProfileDeveloper, Post, PostPhoto, PostLike, PostComment
+from .models import ProfileDeveloper, Post, PostPhoto, PostLike, PostComment, UserFollow
 from django.shortcuts import get_object_or_404
 from django.contrib.auth import authenticate, login
 from django.views.decorators.csrf import csrf_exempt
@@ -116,9 +116,11 @@ def Profile(request):
 
     return Response({
         'owner': request.user.username,
+        'name': profile.name,
         'description': profile.description,
         'skill': profile.skill,
         'country': profile.country,
+        'followers_count': request.user.followers.count(),
     })
 
 
@@ -150,6 +152,9 @@ def post_response(post, user):
     return {
         'id': post.id,
         'owner': post.owner.username,
+        'owner_id': post.owner_id,
+        'is_me': post.owner_id == user.id,
+        'is_following': getattr(post, 'is_following', False),
         'content': post.content,
         'created_at': post.created_at,
         'photos': [photo.image.url for photo in post.photos.all()],
@@ -201,3 +206,59 @@ def AddPostComment(request, post_id):
         'created_at': comment.created_at,
         'comments_count': post.comments.count(),
     }, status=201)
+
+
+@csrf_exempt
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def ToggleUserFollow(request, username):
+    target = get_object_or_404(User, username=username)
+    if target == request.user:
+        return Response(
+            {'error': 'Você não pode seguir a si mesmo.'},
+            status=400,
+        )
+
+    follow = UserFollow.objects.filter(
+        follower=request.user,
+        following=target,
+    ).first()
+    if follow:
+        follow.delete()
+        is_following = False
+    else:
+        UserFollow.objects.create(follower=request.user, following=target)
+        is_following = True
+
+    return Response({
+        'is_following': is_following,
+        'followers_count': target.followers.count(),
+    })
+
+
+@csrf_exempt
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def UserProfile(request, username):
+    target = get_object_or_404(User, username=username)
+    profile = ProfileDeveloper.objects.filter(owner=target).first()
+    posts = (
+        Post.objects.filter(owner=target)
+        .select_related('owner')
+        .prefetch_related('photos', 'likes', 'comments', 'comments__owner')
+    )
+
+    return Response({
+        'owner': target.username,
+        'name': profile.name if profile else '',
+        'description': profile.description if profile else '',
+        'skill': profile.skill if profile else '--',
+        'country': profile.country if profile else 'br',
+        'followers_count': target.followers.count(),
+        'is_following': UserFollow.objects.filter(
+            follower=request.user,
+            following=target,
+        ).exists(),
+        'is_me': target == request.user,
+        'posts': [post_response(post, request.user) for post in posts],
+    })

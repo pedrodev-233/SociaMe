@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import AppHeader from '../components/AppHeader';
 import './Feed.css';
 
 function Feed() {
@@ -34,6 +35,22 @@ function Feed() {
     }
   }
 
+  async function toggleFollow(username) {
+    try {
+      const result = await api(`/Users/${encodeURIComponent(username)}/follow/`, {
+        method: 'POST',
+        body: JSON.stringify({}),
+      });
+      setPosts((currentPosts) => currentPosts.map((post) =>
+        post.owner === username
+          ? { ...post, is_following: result.is_following }
+          : post
+      ));
+    } catch (requestError) {
+      setError(requestError.message);
+    }
+  }
+
   async function addComment(event, postId) {
     event.preventDefault();
     const content = (commentDrafts[postId] || '').trim();
@@ -57,16 +74,7 @@ function Feed() {
 
   return (
     <div className="feed-page">
-      <header className="feed-header">
-        <Link className="feed-brand" to="/">
-          <span className="brand-mark">&lt;/&gt;</span>
-          <span>SociaMe</span>
-        </Link>
-        <nav className="feed-nav" aria-label="Navegação do feed">
-          <Link className="active" to="/feed">Feed Geral</Link>
-          <Link to="/profile">Meu perfil</Link>
-        </nav>
-      </header>
+      <AppHeader />
 
       <main className="feed-main">
         <div className="feed-title">
@@ -83,7 +91,20 @@ function Feed() {
               <div className="feed-post-author">
                 <div className="feed-avatar">{post.owner?.charAt(0).toUpperCase()}</div>
                 <div>
-                  <strong>{post.owner}</strong>
+                  <div className="feed-author-name">
+                    <Link className="user-link" to={`/usuarios/${encodeURIComponent(post.owner)}`}>
+                      {post.owner}
+                    </Link>
+                    {!post.is_me && (
+                      <button
+                        type="button"
+                        className={post.is_following ? 'follow-button following' : 'follow-button'}
+                        onClick={() => toggleFollow(post.owner)}
+                      >
+                        {post.is_following ? 'Seguindo' : 'Seguir'}
+                      </button>
+                    )}
+                  </div>
                   <time>{new Date(post.created_at).toLocaleString('pt-BR')}</time>
                 </div>
               </div>
@@ -111,7 +132,10 @@ function Feed() {
               <div className="feed-comments">
                 {post.comments?.map((comment) => (
                   <p key={comment.id}>
-                    <strong>{comment.owner}</strong> {comment.content}
+                    <Link className="user-link" to={`/usuarios/${encodeURIComponent(comment.owner)}`}>
+                      {comment.owner}
+                    </Link>{' '}
+                    {comment.content}
                   </p>
                 ))}
               </div>

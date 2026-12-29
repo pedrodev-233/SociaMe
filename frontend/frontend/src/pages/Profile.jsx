@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import AppHeader from '../components/AppHeader';
 import './Profile.css';
 
 const SKILLS = {
@@ -130,16 +131,7 @@ function Profile() {
 
   return (
     <div className="profile-page">
-      <header className="profile-header">
-        <Link className="profile-brand" to="/">
-          <span className="brand-mark">&lt;/&gt;</span>
-          <span>SociaMe</span>
-        </Link>
-        <nav className="profile-nav" aria-label="Navegação do perfil">
-          <Link className="profile-feed-link" to="/feed">Feed Geral</Link>
-          <Link className="profile-back" to="/">← Voltar ao início</Link>
-        </nav>
-      </header>
+      <AppHeader />
 
       <main className="profile-main">
         <section className="profile-card" aria-labelledby="profile-title">
@@ -152,6 +144,7 @@ function Profile() {
             <div className="profile-tags">
               <span>{skillLabel}</span>
               <span>{COUNTRIES[profile.country] || profile.country}</span>
+              <span>{profile.followers_count || 0} seguidor(es)</span>
             </div>
           </div>
 
@@ -226,7 +219,10 @@ function Profile() {
                 <div className="post-comments">
                   {post.comments?.map((comment) => (
                     <p key={comment.id}>
-                      <strong>{comment.owner}</strong> {comment.content}
+                      <Link className="user-link" to={`/usuarios/${encodeURIComponent(comment.owner)}`}>
+                        {comment.owner}
+                      </Link>{' '}
+                      {comment.content}
                     </p>
                   ))}
                 </div>
