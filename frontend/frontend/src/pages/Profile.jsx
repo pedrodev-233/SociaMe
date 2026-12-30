@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
+import { api, getCachedData } from '../api';
 import AppHeader from '../components/AppHeader';
 import './Profile.css';
 
@@ -30,9 +30,9 @@ const COUNTRIES = {
 };
 
 function Profile() {
-  const [profile, setProfile] = useState(null);
+  const [profile, setProfile] = useState(() => getCachedData('/Profile/') || null);
   const [error, setError] = useState('');
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState(() => getCachedData('/Posts/') || []);
   const [postContent, setPostContent] = useState('');
   const [postPhotos, setPostPhotos] = useState([]);
   const [postError, setPostError] = useState('');

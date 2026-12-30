@@ -1,12 +1,14 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import LandingPage from './pages/LandingPage';
-import Register from './pages/Register';
-import Login from './pages/Login';
-import Profile from './pages/Profile';
-import EditProfile from './pages/EditProfile';
-import Feed from './pages/Feed';
-import UserProfile from './pages/UserProfile';
 import AppHeader from './components/AppHeader';
+
+const Register = lazy(() => import('./pages/Register'));
+const Login = lazy(() => import('./pages/Login'));
+const Profile = lazy(() => import('./pages/Profile'));
+const EditProfile = lazy(() => import('./pages/EditProfile'));
+const Feed = lazy(() => import('./pages/Feed'));
+const UserProfile = lazy(() => import('./pages/UserProfile'));
 
 function Communities() {
     return (
@@ -19,16 +21,18 @@ function Communities() {
 function App() {
     return (
         <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<LandingPage />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/profile/edit" element={<EditProfile />} />
-                <Route path="/feed" element={<Feed />} />
-                <Route path="/usuarios/:username" element={<UserProfile />} />
-                <Route path="/comunidades" element={<Communities />} />
-            </Routes>
+            <Suspense fallback={<p>Carregando...</p>}>
+                <Routes>
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/register" element={<Register />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/profile/edit" element={<EditProfile />} />
+                  <Route path="/feed" element={<Feed />} />
+                  <Route path="/usuarios/:username" element={<UserProfile />} />
+                  <Route path="/comunidades" element={<Communities />} />
+                </Routes>
+            </Suspense>
         </BrowserRouter>
     );
 }

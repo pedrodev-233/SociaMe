@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api } from '../api';
+import { api, getCachedData } from '../api';
 import AppHeader from '../components/AppHeader';
 import './Profile.css';
 
@@ -23,18 +23,19 @@ const COUNTRIES = {
 
 function UserProfile() {
   const { username } = useParams();
-  const [profile, setProfile] = useState(null);
+  const cacheKey = `/Users/${encodeURIComponent(username)}/profile/`;
+  const [profile, setProfile] = useState(() => getCachedData(cacheKey) || null);
   const [error, setError] = useState('');
 
   useEffect(() => {
     let active = true;
-    api(`/Users/${encodeURIComponent(username)}/profile/`)
+    api(cacheKey)
       .then((data) => active && setProfile(data))
       .catch((requestError) => active && setError(requestError.message));
     return () => {
       active = false;
     };
-  }, [username]);
+  }, [cacheKey]);
 
   async function toggleFollow() {
     try {

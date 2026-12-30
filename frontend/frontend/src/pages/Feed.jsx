@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
+import { api, getCachedData } from '../api';
 import AppHeader from '../components/AppHeader';
 import './Feed.css';
 
 function Feed() {
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState(() => getCachedData('/Feed/') || []);
   const [commentDrafts, setCommentDrafts] = useState({});
   const [error, setError] = useState('');
 
