@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
+import { api, resolveMediaUrl } from '../api';
 import AppHeader from '../components/AppHeader';
 import './Feed.css';
 
@@ -113,7 +113,7 @@ function Feed() {
               {post.photos?.length > 0 && (
                 <div className={`feed-photos feed-photos-${Math.min(post.photos.length, 3)}`}>
                   {post.photos.map((photo) => (
-                    <img src={photo} alt={`Foto publicada por ${post.owner}`} key={photo} />
+                    <img src={resolveMediaUrl(photo)} alt={`Foto publicada por ${post.owner}`} key={photo} />
                   ))}
                 </div>
               )}

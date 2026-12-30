@@ -1,4 +1,17 @@
-export const API_BASE_URL = '/api';
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+
+export const API_BASE_URL = configuredApiBaseUrl
+    ? configuredApiBaseUrl.replace(/\/+$/, '')
+    : '/api';
+
+export function resolveMediaUrl(url) {
+    if (!url || /^https?:\/\//i.test(url)) {
+        return url;
+    }
+
+    const backendOrigin = new URL(API_BASE_URL, window.location.origin).origin;
+    return `${backendOrigin}${url.startsWith('/') ? url : `/${url}`}`;
+}
 
 export async function api(path, options = {}) {
   const isFormData = options.body instanceof FormData;

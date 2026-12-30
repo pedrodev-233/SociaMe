@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
+import { api, resolveMediaUrl } from '../api';
 import AppHeader from '../components/AppHeader';
 import './Profile.css';
 
@@ -201,7 +201,7 @@ function Profile() {
                 {post.photos?.length > 0 && (
                   <div className={`post-photos post-photos-${Math.min(post.photos.length, 3)}`}>
                     {post.photos.map((photo) => (
-                      <img src={photo} alt="Foto publicada" key={photo} />
+                      <img src={resolveMediaUrl(photo)} alt="Foto publicada" key={photo} />
                     ))}
                   </div>
                 )}

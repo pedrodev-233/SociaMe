@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { api } from '../api';
+import { api, resolveMediaUrl } from '../api';
 import AppHeader from '../components/AppHeader';
 import './Profile.css';
 
@@ -107,7 +107,7 @@ function UserProfile() {
                 {post.photos?.length > 0 && (
                   <div className="post-photos">
                     {post.photos.map((photo) => (
-                      <img src={photo} alt="Foto publicada" key={photo} />
+                      <img src={resolveMediaUrl(photo)} alt="Foto publicada" key={photo} />
                     ))}
                   </div>
                 )}
