@@ -29,7 +29,13 @@ DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS').split(',')
 
-CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS').split(',')
+csrf_trusted_origins = config(
+    'CSRF_TRUSTED_ORIGINS',
+    default='https://sociame.vercel.app',
+).split(',')
+if 'https://sociame.vercel.app' not in csrf_trusted_origins:
+    csrf_trusted_origins.append('https://sociame.vercel.app')
+CSRF_TRUSTED_ORIGINS = csrf_trusted_origins
 
 # Application definition
 
@@ -40,6 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'corsheaders',
     'rest_framework',
     'home',
     'Feed'
@@ -47,6 +54,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -72,7 +80,36 @@ TEMPLATES = [
     },
 ]
 
-SESSION_COOKIE_SAMESITE = 'Lax'
+SESSION_COOKIE_SAMESITE = config(
+    'SESSION_COOKIE_SAMESITE',
+    default='Lax' if DEBUG else 'None',
+)
+SESSION_COOKIE_SECURE = config(
+    'SESSION_COOKIE_SECURE',
+    default=not DEBUG,
+    cast=bool,
+)
+CSRF_COOKIE_SAMESITE = config(
+    'CSRF_COOKIE_SAMESITE',
+    default='Lax' if DEBUG else 'None',
+)
+CSRF_COOKIE_SECURE = config(
+    'CSRF_COOKIE_SECURE',
+    default=not DEBUG,
+    cast=bool,
+)
+
+cors_allowed_origins = config(
+    'CORS_ALLOWED_ORIGINS',
+    default='https://sociame.vercel.app',
+).split(',')
+if DEBUG:
+    cors_allowed_origins.extend([
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+    ])
+CORS_ALLOWED_ORIGINS = list(dict.fromkeys(cors_allowed_origins))
+CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
