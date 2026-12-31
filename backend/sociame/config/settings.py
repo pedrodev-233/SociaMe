@@ -83,24 +83,10 @@ TEMPLATES = [
     },
 ]
 
-SESSION_COOKIE_SAMESITE = config(
-    'SESSION_COOKIE_SAMESITE',
-    default='Lax' if DEBUG else 'None',
-)
-SESSION_COOKIE_SECURE = config(
-    'SESSION_COOKIE_SECURE',
-    default=not DEBUG,
-    cast=bool,
-)
-CSRF_COOKIE_SAMESITE = config(
-    'CSRF_COOKIE_SAMESITE',
-    default='Lax' if DEBUG else 'None',
-)
-CSRF_COOKIE_SECURE = config(
-    'CSRF_COOKIE_SECURE',
-    default=not DEBUG,
-    cast=bool,
-)
+SESSION_COOKIE_SAMESITE = 'Lax' if DEBUG else 'None'
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SAMESITE = 'Lax' if DEBUG else 'None'
+CSRF_COOKIE_SECURE = not DEBUG
 
 cors_allowed_origins = config(
     'CORS_ALLOWED_ORIGINS',

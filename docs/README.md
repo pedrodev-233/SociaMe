@@ -7,5 +7,5 @@
 - Comunidades de um tema específico
 - Conhecer Pessoas em comum
 - Jogos com conquista e reputação
-- Área de Posts
+- Área de Posts 🆗
 - Organizar a rotina
