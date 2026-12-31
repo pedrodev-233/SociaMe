@@ -1,4 +1,20 @@
-export const API_BASE_URL = '/api';
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+const productionApiBaseUrl = 'https://sociame.onrender.com';
+
+export const API_BASE_URL = configuredApiBaseUrl
+    ? configuredApiBaseUrl.replace(/\/+$/, '')
+    : import.meta.env.DEV
+        ? '/api'
+        : productionApiBaseUrl;
+
+export function resolveMediaUrl(url) {
+    if (!url || /^https?:\/\//i.test(url)) {
+        return url;
+    }
+
+    const backendOrigin = new URL(API_BASE_URL, window.location.origin).origin;
+    return `${backendOrigin}${url.startsWith('/') ? url : `/${url}`}`;
+}
 
 const CACHE_TTL_MS = 30_000;
 const responseCache = new Map();

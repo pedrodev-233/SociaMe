@@ -1,16 +1,39 @@
-# React + Vite
+# SociaMe frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend React + Vite publicado no Vercel.
 
-Currently, two official plugins are available:
+## Desenvolvimento local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```powershell
+npm install
+npm run dev
+```
 
-## React Compiler
+Sem `VITE_API_BASE_URL`, o Vite usa `/api` no desenvolvimento local e o proxy definido em `vite.config.js` encaminha para `http://localhost:8000`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Deploy no Vercel
 
-## Expanding the Oxlint configuration
+1. Importe o repositório no Vercel.
+2. Em **Root Directory**, selecione `SociaMe/frontend/frontend`.
+3. Em **Framework Preset**, selecione **Vite**.
+4. Em **Build Command**, use `npm run build`.
+5. Em **Output Directory**, use `dist`.
+6. Opcionalmente, em **Environment Variables**, crie uma variável para substituir o backend padrão:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```text
+VITE_API_BASE_URL=https://sociame.onrender.com
+```
+
+O build de produção usa `https://sociame.onrender.com` automaticamente quando essa variável não existe. Configure a variável apenas quando quiser apontar o frontend para outro backend.
+
+7. Faça o deploy.
+
+O arquivo `vercel.json` mantém o `BrowserRouter` funcionando ao recarregar rotas como `/feed`, `/profile` e `/usuarios/:username`.
+
+## Backend
+
+O backend publicado é `https://sociame.onrender.com`. As rotas Django atuais estão na raiz, então a variável acima não deve terminar com `/api`.
+
+Para autenticação por sessão funcionar entre Vercel e Render, o backend também precisa permitir o domínio do frontend no CORS e usar cookies compatíveis com cross-site. Quando `DEBUG=False`, o settings usa `SameSite=None; Secure` por padrão, mas variáveis de ambiente podem substituir esses valores. No Render, confirme que `SESSION_COOKIE_SAMESITE=None`, `SESSION_COOKIE_SECURE=True`, `CSRF_COOKIE_SAMESITE=None` e `CSRF_COOKIE_SECURE=True`. Cookies `Lax` não são enviados em requisições cross-site de `fetch` com `credentials: include`.
+
+As fotos usam URLs `/media/...` retornadas pelo Django. O frontend converte essas URLs relativas para `https://sociame.onrender.com/media/...`. O backend precisa servir esse armazenamento em produção; o `config.urls` atual só serve mídia quando `DEBUG=True`.
