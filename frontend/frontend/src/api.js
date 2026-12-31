@@ -1,8 +1,11 @@
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+const productionApiBaseUrl = 'https://sociame.onrender.com';
 
 export const API_BASE_URL = configuredApiBaseUrl
     ? configuredApiBaseUrl.replace(/\/+$/, '')
-    : '/api';
+    : import.meta.env.DEV
+        ? '/api'
+        : productionApiBaseUrl;
 
 export function resolveMediaUrl(url) {
     if (!url || /^https?:\/\//i.test(url)) {
