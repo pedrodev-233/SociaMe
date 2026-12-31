@@ -27,11 +27,14 @@ SECRET_KEY = config('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
-ALLOWED_HOSTS = config('ALLOWED_HOSTS').split(',')
+ALLOWED_HOSTS = config(
+    'ALLOWED_HOSTS',
+    default='localhost,127.0.0.1,sociame.onrender.com',
+).split(',')
 
 csrf_trusted_origins = config(
     'CSRF_TRUSTED_ORIGINS',
-    default='https://sociame.vercel.app',
+    default='http://localhost:5173,http://127.0.0.1:5173,https://sociame.onrender.com,https://sociame.vercel.app',
 ).split(',')
 if 'https://sociame.vercel.app' not in csrf_trusted_origins:
     csrf_trusted_origins.append('https://sociame.vercel.app')
